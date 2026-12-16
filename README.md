@@ -71,10 +71,10 @@ It obscures supported WhatsApp content to reduce the risk of accidentally exposi
 Shield is a visual privacy layer, not a security boundary. It should not be treated as a guarantee that every interface element will be hidden.
 
 ---
-<img width="1640" height="1015" alt="1" src="https://github.com/user-attachments/assets/edbdf04e-dc9e-4c84-bce9-93812d2d48f3" />
-<img width="687" height="802" alt="2" src="https://github.com/user-attachments/assets/84145c1d-30f9-43ad-b6c0-c3b2d7605b4e" />
+<img width="687" height="802" alt="image" src="https://github.com/user-attachments/assets/dcdf730f-b752-4ee0-a3a1-b6246737d41f" />
+<img width="1640" height="1015" alt="image" src="https://github.com/user-attachments/assets/681ae83b-b376-48e6-a7a2-35f58c08e33f" />
+<img width="1911" height="922" alt="image" src="https://github.com/user-attachments/assets/2f047c31-6f48-484b-8e35-c4237a9f91c6" />
 
-<img width="1911" height="922" alt="4" src="https://github.com/user-attachments/assets/193685cf-6c84-42a1-9bf9-b64c6949f610" />
 
 
 ## Message management
