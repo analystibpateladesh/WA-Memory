@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "WAMemory \u2013 Memory & Shield",
+  "version": "1.13.0",
+  "description": "A private WhatsApp companion for saving messages, media, reminders and chat notes.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://*.whatsapp.net/*",
+    "https://*.fbcdn.net/*",
+    "https://*.fbsbx.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open WAMemory",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "toggle-shield": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Toggle WhatsApp Shield"
+    },
+    "open-dashboard": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Open WAMemory dashboard"
+    },
+    "quick-save-message": {
+      "suggested_key": {
+        "default": "Alt+W"
+      },
+      "description": "Quick-save the hovered or selected WhatsApp message"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

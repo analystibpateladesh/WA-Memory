@@ -1,0 +1,74 @@
+
+
+/* WAMemory v1.1 compact quick-save */
+.wam-modal{position:fixed;inset:0;z-index:9999999;pointer-events:auto;background:#061014c9;display:grid;place-items:center;padding:14px;font:14px Arial,sans-serif;color:#e9edef}
+.wam-quick{width:min(430px,calc(100vw - 24px));background:#111b21;border:1px solid #26343d;border-radius:15px;box-shadow:0 18px 70px #000a;padding:17px;display:flex;flex-direction:column;gap:11px}
+.wam-quick-head{display:flex;align-items:center;justify-content:space-between}.wam-quick-head b{font-size:16px}.wam-quick-head small,.wam-chatline small{display:block;color:#8696a0;font-size:11px;margin-top:4px}.wam-x{border:0;background:#202c33;color:#e9edef;border-radius:8px;width:32px;height:32px;font-size:20px}
+.wam-chatline{display:flex;align-items:center;gap:10px;padding:9px 10px;background:#202c33;border-radius:9px}.wam-chaticon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#075e4e;color:#d9fff2}.wam-chatname{font-size:13px}.wam-quote{background:#075e4e;color:#effff9;border-radius:9px 9px 9px 3px;padding:11px 13px;line-height:1.45;max-height:105px;overflow:auto;white-space:pre-wrap;font-size:13px}
+.wam-label{font-size:11px;color:#aebac1;margin-bottom:-6px}.wam-category{background:#202c33;color:#e9edef;border:1px solid #34444c;border-radius:8px;padding:10px;width:100%;outline:none}.wam-remind{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wam-remind span{width:100%;font-size:11px;color:#aebac1}.wam-remind button{border:1px solid #34444c;background:#202c33;color:#cbd5da;border-radius:20px;padding:7px 10px;font-size:11px}.wam-remind button.chosen{background:#075e4e;border-color:#00a884;color:#fff}.wam-custom-date{background:#202c33;color:#e9edef;border:1px solid #34444c;border-radius:8px;padding:9px;width:100%}.wam-extra summary{font-size:12px;color:#00c49a;cursor:pointer;list-style:none}.wam-extra textarea{width:100%;margin-top:9px;background:#202c33;color:#e9edef;border:1px solid #34444c;border-radius:8px;padding:10px;resize:vertical}.wam-quick footer{display:flex;justify-content:flex-end;gap:8px;padding-top:3px}.wam-quick footer button{border:0;border-radius:8px;padding:10px 15px;font-weight:600}.wam-cancel{background:#26343d;color:#e9edef}.wam-save{background:#00a884;color:white}.wam-toast{position:fixed;z-index:10000000;bottom:24px;left:50%;transform:translateX(-50%);background:#202c33;border:1px solid #34444c;color:#effff9;border-radius:9px;padding:11px 16px;box-shadow:0 8px 30px #0008;font:13px Arial,sans-serif}
+.shortcut-note{display:block;color:#8696a0;text-align:center;font-size:10px;margin:8px 0}.dash-btn{margin-top:8px}
+
+
+/* Content-script overlay and right-click menu */
+#wam-overlay-root{position:fixed;inset:0;z-index:2147483647;pointer-events:none;font-family:Arial,Helvetica,sans-serif}
+#wam-overlay-root .wam-modal{pointer-events:auto}
+#wam-overlay-root .wam-toast{pointer-events:none}
+.wam-context-menu{position:fixed;z-index:2147483647;min-width:190px;padding:5px;background:#172229;border:1px solid #34444c;border-radius:9px;box-shadow:0 8px 28px #0009;pointer-events:auto}
+.wam-context-menu button{display:block;width:100%;border:0;border-radius:6px;padding:10px 12px;text-align:left;background:transparent;color:#e9edef;font:13px Arial,sans-serif;cursor:pointer}
+.wam-context-menu button:hover{background:#075e4e}
+
+/* WAMemory sidebar shortcut and saved-message drawer */
+#wam-rail-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:54px;border:0;background:transparent;color:inherit;cursor:pointer;font:10px Arial,sans-serif;border-radius:10px}
+#wam-rail-button:hover{background:rgba(128,128,128,.16)}
+#wam-rail-button .wam-rail-glyph{font-size:21px;line-height:24px}
+#wam-memory-panel{pointer-events:auto;position:fixed;z-index:2147483646;left:68px;top:12px;bottom:12px;width:min(350px,calc(100vw - 90px));background:#111b21;color:#e9edef;border:1px solid #34444c;border-radius:12px;box-shadow:0 12px 45px #0009;display:flex;flex-direction:column;pointer-events:auto;font:13px Arial,sans-serif;overflow:hidden}
+#wam-memory-panel header{display:flex;justify-content:space-between;align-items:center;padding:14px;border-bottom:1px solid #34444c}#wam-memory-panel header button{background:#26343d;color:#fff;border:0;border-radius:7px;padding:5px 10px;font-size:18px}
+.wam-memory-items{overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px}.wam-memory-item{display:flex;flex-direction:column;gap:5px;text-align:left;background:#202c33;color:#e9edef;border:1px solid #34444c;border-radius:9px;padding:10px;cursor:pointer}.wam-memory-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wam-memory-item small{color:#9aaab2}.wam-memory-highlight{outline:3px solid #00a884!important;outline-offset:3px!important}
+.wam-rail-fallback{position:fixed!important;left:12px!important;top:52%!important;z-index:999998!important;background:#202c33!important;color:#e9edef!important;border:1px solid #40515a!important;border-radius:10px!important;padding:10px!important;box-shadow:0 4px 18px #0007!important}
+.wam-memory-highlight{outline:3px solid #00a884!important;outline-offset:3px!important;border-radius:8px!important}
+
+/* v1.5: compact floating Saved shortcut, pinned to the far-left edge. */
+#wam-rail-button{
+  position:fixed!important;left:8px!important;top:50%!important;transform:translateY(-50%)!important;
+  z-index:2147483645!important;width:34px!important;height:34px!important;min-height:34px!important;
+  padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  border:0!important;border-radius:50%!important;background:transparent!important;color:var(--panel-header-icon,#8696a0)!important;
+  box-shadow:none!important;cursor:pointer!important;font:inherit!important;opacity:.78;
+}
+#wam-rail-button:hover,#wam-rail-button:focus-visible{opacity:1;background:rgba(128,128,128,.13)!important;outline:1px solid rgba(128,128,128,.25)!important}
+#wam-rail-button .wam-rail-glyph{font-size:19px!important;line-height:1!important}
+#wam-memory-panel{left:50px!important;width:min(350px,calc(100vw - 62px))!important}
+
+
+/* v1.6 refinements: slightly larger left shortcut, keep active chat title readable under Shield. */
+#wam-rail-button{
+  left:10px!important;width:40px!important;height:40px!important;min-height:40px!important;
+  padding:3px!important;
+}
+#wam-rail-button .wam-rail-glyph{font-size:22px!important}
+#wam-memory-panel{left:58px!important;width:min(350px,calc(100vw - 70px))!important}
+.wam-panel-actions{display:flex;align-items:center;gap:6px}
+#wam-memory-panel header .wam-open-dashboard{
+  background:#075e4e;color:#fff;border:0;border-radius:7px;
+  padding:6px 9px;font-size:11px;cursor:pointer;white-space:nowrap
+}
+#wam-memory-panel header .wam-open-dashboard:hover{background:#087e68}
+
+/* v1.8 message locator prompt */
+.wam-locate-hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(620px,calc(100vw - 30px));z-index:2147483647;background:#202c33;color:#e9edef;border:1px solid #40515a;border-radius:9px;padding:11px 16px;box-shadow:0 5px 22px #0008;font:12px/1.45 Arial,sans-serif;text-align:center;pointer-events:none}
+#wam-memory-panel header .wam-open-dashboard{font-size:12px;padding:7px 12px;border-radius:7px;background:#075e54;color:#fff}
+
+:is(.wam-shield-on,.wam-away) .wam-blur,:is(.wam-shield-on,.wam-away) video:not(.wam-blur video){filter:blur(9px)!important}
+.wam-shield-on:not(.wam-away) :is(.wam-blur:hover,video:hover),.wam-shield-on:not(.wam-away) .wam-active-chat-row [data-testid="cell-frame-title"] .wam-blur{filter:none!important}
+.wam-replyto{border-left:3px solid #9df0ae;background:#0004;border-radius:6px;padding:6px 9px;margin-bottom:7px;font-size:12px}
+.wam-thumb{display:block;max-width:100%;max-height:120px;margin-top:7px;border-radius:8px}
+.wam-quick{background:#0a0d0b;max-height:94vh;overflow:auto}
+.wam-save{background:#8ee6a0;color:#06210d}
+
+.wam-quick{zoom:1.18;max-height:80vh}
+#wam-memory-panel{zoom:1.15}
+.wam-toast{font-size:16px}
+.wam-context-menu button{font-size:16px}
+.wam-save:disabled{opacity:.5}
+.wam-locate-hint{pointer-events:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(420px,90vw);font-size:16px;padding:20px;border:2px solid #25d366;border-radius:14px}
+.wam-locate-hint button{border:0;border-radius:20px;padding:8px 28px;background:#25d366;color:#04210f;font-weight:600;cursor:pointer}

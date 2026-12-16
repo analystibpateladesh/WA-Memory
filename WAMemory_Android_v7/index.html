@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WAMemory</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="stylesheet" href="content.css"><link rel="stylesheet" href="ui.css"><style>.menu,.fab{display:none}.fab{display:block;position:fixed;right:14px;bottom:14px;z-index:5}#shieldToggle,[data-view=shield]{display:none!important}.wam-quick{zoom:1;max-height:92vh;overflow:auto;font-size:16px}.wam-quick input,.wam-quick textarea,.wam-quick select{width:100%;font:inherit}.c-name,.c-alias,.c-reply{background:#202c33;color:#e9edef;border:1px solid #34444c;border-radius:8px;padding:10px}.wam-quote{border:0;min-height:70px}.wam-modal{z-index:50}.toast{z-index:60}#view-import,#view-tools{overflow:auto;padding:14px}@media(max-width:800px),(hover:none) and (pointer:coarse){.menu{display:block;background:none;border:0;color:inherit;font-size:24px;margin-right:10px}.app .sidebar{position:fixed;inset:0 auto 0 0;width:82vw;z-index:20;overflow-y:auto;transform:translateX(-101%)}.app .sidebar.open{transform:none;box-shadow:0 0 0 100vw #000a}.main{width:100%}.app .topbar{height:auto;padding:12px;justify-content:flex-start}.top-actions{margin-left:auto}.topbar p{display:none}.toolbar{flex-wrap:wrap;padding:10px}.search{flex-basis:100%}.detail{display:none}.detail.open{display:flex;position:fixed;inset:0;z-index:10}.memory-list{border:0}.settings-grid{grid-template-columns:1fr}}</style><style>.close{display:none}.pick{display:flex;gap:10px;margin:8px 0;white-space:pre-wrap;text-align:left}.wam-quick .pick input{width:22px;height:22px;flex:none}.c-group,.c-time{background:#202c33;color:#e9edef;border:1px solid #34444c;border-radius:8px;padding:10px}.wam-quick [hidden]{display:none}
+@media(max-width:800px),(hover:none) and (pointer:coarse){.app .sidebar{width:85vw;padding:12px}.app .close{display:block;align-self:flex-start;margin-bottom:8px;font-size:18px}.app .sidebar .brand{display:flex}.app .sidebar .sidebar-foot{display:flex}.app .sidebar .nav-label{display:block}.app .sidebar nav{flex-direction:column;overflow:visible;padding:0}.app .sidebar .nav,.app .sidebar .category-link{display:flex;width:100%;flex:none;font-size:15px;padding:8px 12px;white-space:normal}.app .sidebar .nav em{display:inline}.app .ico{width:20px;height:20px}.app .memory-list{max-height:none}}</style><style>
+/* ===== v4: vertical, large, scrollable burger drawer on every touch device ===== */
+@media(max-width:800px),(hover:none) and (pointer:coarse){
+ .menu{display:block!important;font-size:24px;line-height:1;padding:4px 10px;margin-right:6px}
+ .app .sidebar{position:fixed!important;inset:0 auto 0 0;z-index:30;flex:none!important;display:flex!important;flex-direction:column!important;
+  width:min(80vw,320px)!important;height:100vh;height:100dvh;max-height:100dvh;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateX(-105%);transition:transform .2s ease;
+  padding:12px 12px calc(40px + env(safe-area-inset-bottom))!important}
+ .app .sidebar.open{transform:none;box-shadow:0 0 0 100vw #000b}
+ .app .sidebar nav{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;overflow:visible!important;padding:0!important;gap:0!important}
+ .app .sidebar #categoryNav{display:flex!important;flex-direction:column!important;width:100%}
+ .app .sidebar .nav,.app .sidebar .category-link{display:flex!important;align-items:center;width:100%!important;flex:none!important;
+  font-size:15px!important;padding:8px 12px!important;gap:12px!important;white-space:normal!important;border-radius:10px!important;min-height:0!important}
+ .app .sidebar .nav em{display:inline!important;font-size:12px!important}
+ .app .sidebar .ico{width:20px!important;height:20px!important}
+ .app .sidebar .nav-label{display:block!important;font-size:11px!important;padding:10px 12px 2px!important}
+ .app .sidebar .brand,.app .sidebar .sidebar-foot{display:flex!important}
+ .app .sidebar .close{display:block!important;font-size:19px;padding:10px 16px;margin-bottom:8px;align-self:flex-start}
+ .app .main{width:100%;min-width:0}
+}
+.app .sidebar .nav[data-view=shield]{display:none!important}
+/* save card helpers */
+.wam-quick .chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.wam-quick .chips button{border:1px solid #34444c;background:#202c33;color:#e9edef;border-radius:16px;padding:6px 12px;font-size:14px}
+.wam-quick .c-tip{display:block;background:#1d2b1f;border-left:4px solid #25d366;color:#d9fdd3;padding:8px 10px;border-radius:6px;margin:6px 0;font-size:13px;line-height:1.45;white-space:normal}
+.wam-quick .c-tip[hidden]{display:none}
+.wam-quick .alias-row{display:flex;gap:8px;align-items:center;margin:4px 0}.wam-quick .alias-row small{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis}.wam-quick .alias-row input{flex:1}.wam-quick .chips{max-height:104px;overflow:auto}.wam-quick .c-alias{margin-top:6px}.wam-quick .c-calopt{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0;white-space:normal}.wam-quick .c-calopt[hidden]{display:none}.wam-quick .c-calopt input{width:20px;height:20px;flex:none}
+.wam-quick>*{flex-shrink:0}
+.chat-search{width:100%;margin:8px 0;padding:12px;background:#202c33;color:#e9edef;border:1px solid #34444c;border-radius:8px}
+</style><style>
+/* v5: compact text + spacing, slim privacy bar (no side line), applies everywhere */
+.app .privacy{border-left:0!important;border-bottom:1px solid #1d3b2a;padding:6px 12px!important;font-size:12px!important;line-height:1.35!important;}
+.app .brand{padding:6px 8px 10px!important;gap:9px}.app .brand b{font-size:15px!important}.app .brand b i{font-size:11px!important}.app .brand small{font-size:11px!important;margin-top:2px}
+.app .brand-logo{width:34px!important;height:34px!important}
+.app nav{gap:0!important}
+.app .nav,.app .category-link{font-size:14px!important;padding:7px 12px!important;gap:11px!important}
+.app .nav em{font-size:11px!important}.app .nav-label{font-size:11px!important;padding:8px 12px 2px!important}
+.app .ico{width:19px!important;height:19px!important}
+.app .sidebar-foot b,.app .sidebar-foot small{font-size:11px!important}
+.app .topbar{padding:8px 14px!important}.app .topbar h1{font-size:18px!important;margin:0 0 2px!important}.app .topbar p,.app .section-head p{font-size:12px!important}
+.app .section-head h2{font-size:15px!important}.app .section-head{padding:12px 14px 6px!important}
+.app .card-line b,.app .detail-title h2{font-size:14px!important}.app .memory-card{padding:9px 12px!important}
+.app .card-message,.app .bubble,.app .bubble blockquote,.app .info-block p,.app .settings-grid p{font-size:13px!important}
+.app .card-line time,.app .card-meta,.app .pill,.app .detail-title p,.app .bubble-wrap small,.app .info-block label,.app .info-grid label{font-size:11px!important}
+.app .info-grid b,.app .cat-row,.app .primary,.app .outline,.app input,.app select,.app textarea{font-size:13px!important}
+.app .primary,.app .outline{padding:8px 12px!important}.app .toolbar{padding:8px 12px!important}
+@media(max-width:800px),(hover:none) and (pointer:coarse){
+ .app .sidebar{padding:8px 8px calc(24px + env(safe-area-inset-bottom))!important}
+ .app .sidebar .nav,.app .sidebar .category-link{font-size:14px!important;padding:7px 12px!important;gap:11px!important}
+ .app .sidebar .ico{width:19px!important;height:19px!important}
+ .app .sidebar .close{font-size:14px;padding:6px 12px;margin-bottom:4px}
+ .app .sidebar .nav em{font-size:11px!important}.app .sidebar .nav-label{font-size:11px!important;padding:8px 12px 2px!important}
+ .app .topbar h1{font-size:16px!important}
+}
+</style></head>
+<body class="app"><div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><img class="brand-logo" src="icons/icon128.png" alt="WAMemory logo"><div><b>WAMemory <i>by Adesh</i></b><small>Your chats, remembered privately</small></div></div>
+    
+    <nav>
+      <button class="nav active" data-view="chats"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg> All memories <em id="countAll">0</em></button>
+      <button class="nav" data-view="media"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg> Media</button>
+      <button class="nav" data-view="status"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="5 3"/><circle cx="12" cy="12" r="3"/></svg> Status drafts</button>
+      <button class="nav" data-view="reminders"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> Reminders <em id="countRem">0</em></button>
+      <button class="nav" data-view="pinned"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg> Pinned</button>
+      <button class="nav" data-view="archive"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg> Archive</button>
+      <div class="nav-label">YOUR CATEGORIES</div>
+      <div id="categoryNav"></div>
+      <button class="nav" data-view="import"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg> Imported chats</button>
+      <button class="nav" data-view="tools"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> Chat tools</button>
+      <button class="nav" data-view="shield"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> Shield</button>
+      <button class="nav" data-view="settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg> Settings & backup</button>
+    </nav>
+    <div class="sidebar-foot"><span class="lock">▣</span><div><b>Local storage</b><small>No cloud · No AI · No account</small></div></div>
+  </aside>
+  <main class="main">
+    <div class="privacy"><b>Full privacy.</b> No server, no tracking. Everything stays on your device.</div>
+    <header class="topbar"><div><h1 id="viewTitle">All memories</h1><p id="viewSub">Your saved messages, in one private place.</p></div><div class="top-actions"><button id="shieldToggle" class="outline">◉ Shield off</button><button id="newNote" class="primary">＋ Quick note</button></div></header>
+    <section id="view-chats" class="view active">
+      <div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Search messages, people, comments..." /></div><select id="filterCategory"><option value="">All categories</option></select><select id="sort"><option value="newest">Newest saved</option><option value="oldest">Oldest saved</option><option value="reminder">Upcoming reminder</option><option value="contact">Contact A–Z</option></select></div>
+      <div class="memory-layout"><div class="memory-list" id="memoryList"></div><div class="detail" id="detail"><div class="empty"><div class="empty-icon">▣</div><h2>Your private memory</h2><p>Select a saved message to view its details.</p></div></div></div>
+    </section>
+    <section id="view-media" class="view"><div class="section-head"><h2>Photos & files</h2><p>Images saved from your WhatsApp chats.</p></div><div id="mediaList" class="memory-list wide"></div></section>
+    <section id="view-status" class="view"><div class="section-head"><h2>Status drafts</h2><p>Keep captions and status ideas here before posting them yourself.</p></div><div class="status-compose"><textarea id="statusText" rows="3" maxlength="700" placeholder="Write a WhatsApp status idea…"></textarea><div><small id="statusCount">0 / 700</small><button id="saveStatusDraft" class="primary">Save draft</button></div></div><div id="statusList" class="memory-list wide"></div></section>
+    <section id="view-reminders" class="view"><div class="section-head"><h2>Upcoming & overdue</h2><p>Reminders are stored locally on this device.</p></div><div id="reminderList" class="memory-list wide"></div></section>
+    <section id="view-pinned" class="view"><div class="section-head"><h2>Pinned memories</h2></div><div id="pinnedList" class="memory-list wide"></div></section>
+    <section id="view-archive" class="view"><div class="section-head"><h2>Archived memories</h2></div><div id="archiveList" class="memory-list wide"></div></section>
+    <section id="view-import" class="view"><p><b>Best way to keep group name, sender and time automatically:</b> in WhatsApp open the chat → ⋮ → More → Export chat → Without media → WAMemory. Then search the message here and tap Save: everything is filled in for you.</p><input type="file" id="chatFiles" multiple><div id="chatBox"></div></section>
+<section id="view-tools" class="view"><div class="settings-grid"><article><h3>Send later</h3><p>Adds a calendar event with a link that opens the message in WhatsApp.</p><input id="lPhone" inputmode="tel" placeholder="Number with country code"><textarea id="lText" rows="3" placeholder="Message"></textarea><input id="lWhen" type="datetime-local"><button class="primary" id="lAdd">Add to calendar</button></article><article><h3>Reminder alerts</h3><p>Turn on notifications so a reminder pops up at its time. <span id="nState"></span></p><button class="primary" id="nOn">Turn on / test</button></article><article><h3>My groups</h3><p>Type your group names once, one per line. They then appear as tap buttons when you save.</p><textarea id="gText" rows="5" placeholder="Family\nOffice team\nSchool friends"></textarea><button class="primary" id="gSave">Save groups</button></article><article><h3>Quick replies</h3><p>Copy, then paste in WhatsApp.</p><textarea id="qText" rows="3"></textarea><button class="primary" id="qAdd">Save reply</button><div id="qList"></div></article></div></section>
+    <section id="view-shield" class="view"><div class="settings-card"><div class="setting-icon">◉</div><div><h2>WhatsApp Shield</h2><p>Conceal message text, contact names and profile photos on WhatsApp Web.</p></div><button id="shieldBig" class="primary">Enable Shield</button></div><div class="settings-grid"><article><h3>Message privacy</h3><p>Blur message content and reveal it temporarily when hovering.</p></article><article><h3>Contact privacy</h3><p>Blur visible contact avatars and conceal chat-list labels where supported.</p></article><article><h3>Quick protection</h3><p>Use <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> to toggle protection.</p></article><article><h3>Limitations</h3><p>Shield is a visual browser-page layer. It cannot prevent screenshots, developer tools or physical access.</p></article></div></section>
+    <section id="view-settings" class="view"><div class="settings-card"><div><h2>Local data & backup</h2><p>Your saved messages and attachments stay in this browser profile.</p></div></div><div class="settings-grid"><article><h3>Export backup</h3><p>Download a JSON backup including attachment data.</p><button class="primary" id="export">Export backup</button></article><article><h3>Restore backup</h3><p>Import a WAMemory backup. Existing records with matching IDs will be updated.</p><input type="file" id="importFile" accept=".json,application/json"><button class="outline" id="import">Choose & restore</button></article><article><h3>Categories</h3><p>Create a category for your own organisation.</p><div class="inline-form"><input id="newCategory" placeholder="Category name"><button class="primary" id="addCategory">Add</button></div><div id="categoryManage"></div></article><article><h3>Storage note</h3><p>Clearing browser data or uninstalling the extension may remove local memories. Export backups regularly. No automatic cloud sync is enabled.</p></article></div></section>
+  </main>
+</div>
+<div id="editor" class="modal hidden"><div class="modal-card"><header><h2 id="editorTitle">Edit memory</h2><button id="closeEditor" class="icon-btn">×</button></header><form id="editForm"><input type="hidden" name="id"><label>Message / note<textarea name="message" rows="4" required></textarea></label><div class="two"><label>Contact<input name="contactName"></label><label>Phone<input name="phone"></label></div><label>Chat / group<input name="chatName"></label><div class="two"><label>Category<select name="category" id="editCategory"></select></label><label>Tags<input name="tags"></label></div><label>Your comment<textarea name="comment" rows="3"></textarea></label><div class="two"><label>Reminder date<input type="date" name="reminderDate"></label><label>Reminder time<input type="time" name="reminderTime"></label></div><label>Add / replace attachment<input type="file" name="attachment"></label><div class="form-actions"><button type="button" class="outline" id="cancelEditor">Cancel</button><button class="primary" type="submit">Save changes</button></div></form></div></div>
+<div id="toast" class="toast hidden"></div><script src="android.js"></script><script src="db.js"></script><script src="dashboard.js"></script></body></html>

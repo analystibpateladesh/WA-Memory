@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{width:320px;margin:0;padding:16px;background:#fff;color:#202124;font:15px/1.4 "Segoe UI",Arial,sans-serif}
+header{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+header img{width:36px;height:36px}
+h1{font-size:18px;margin:0}h1 i{font-size:12px;font-weight:400;color:#5f6368}
+p{margin:2px 0;font-size:13px;color:#5f6368}
+button{width:100%;padding:9px;margin-bottom:8px;border:1px solid #c7cbd1;border-radius:4px;background:#fff;color:#1a73e8;font:inherit;cursor:pointer}
+#quickSave{background:#1a73e8;border-color:#1a73e8;color:#fff}
+label{display:flex;gap:8px;margin:6px 0 12px;font-size:14px}
+footer{border-top:1px solid #e3e5e8;padding-top:10px}
+</style></head><body>
+<header><img src="icons/icon48.png" alt=""><div><h1>WAMemory <i>by Adesh</i></h1><p>Your chats, remembered privately</p></div></header>
+<button id="quickSave">Save selected message</button>
+<button id="dashboard">Open dashboard</button>
+<button id="shield">Blur chats on / off</button>
+<label><input type="checkbox" id="away"> Blur when I switch windows</label>
+<footer><p>Tip: right-click any message to save it.<br>Alt+W saves, Alt+Shift+S blurs.</p><p>No server and no tracking. Saved items stay in this browser.</p></footer>
+<script src="popup.js"></script></body></html>
