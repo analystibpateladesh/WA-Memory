@@ -58,7 +58,7 @@ The workflow is intentionally manual:
 
 This approach allows users to organise copied content without requiring the PWA to access another application's private conversation database.
 
-### Shield — desktop privacy
+### Shield : desktop privacy
 
 Shield is a desktop-only feature intended for screen-sharing, meetings, presentations and recordings.
 
@@ -67,6 +67,11 @@ It obscures supported WhatsApp content to reduce the risk of accidentally exposi
 Shield is a visual privacy layer, not a security boundary. It should not be treated as a guarantee that every interface element will be hidden.
 
 ---
+<img width="1640" height="1015" alt="1" src="https://github.com/user-attachments/assets/edbdf04e-dc9e-4c84-bce9-93812d2d48f3" />
+<img width="687" height="802" alt="2" src="https://github.com/user-attachments/assets/84145c1d-30f9-43ad-b6c0-c3b2d7605b4e" />
+
+<img width="1911" height="922" alt="4" src="https://github.com/user-attachments/assets/193685cf-6c84-42a1-9bf9-b64c6949f610" />
+
 
 ## Message management
 
@@ -101,9 +106,10 @@ WAMemory uses different capture models on desktop and mobile:
 - **Metadata:** Sender names, group names and other details that are not present in captured content may need to be entered manually.
 
 Review the source code, browser permissions and storage implementation of the version you install before using it with sensitive information.
+https://github.com/user-attachments/assets/8e3ba595-a1aa-4130-9d2a-c1c6eaa09b1d
+
 
 ## Installation
-
 ### Desktop extension
 
 For a packaged release, follow the browser-specific installation instructions on the [project website](https://wampa.netlify.app).
@@ -201,14 +207,13 @@ For code contributions:
 5. Submit a pull request describing the implementation and verification performed.
 
 ## License
-
-The repository's usage and redistribution terms are defined by the `LICENSE` file. Add an explicit license before presenting the project as open source. Without a license, default copyright restrictions apply.
+Use as you want..
 
 ## Links
 
 - Website: https://wampa.netlify.app
 - Source code: this repository
-- Bug reports and feature requests: GitHub Issues
+- Bug reports and feature requests: GitHub Issues/ email: patelsvr123@gmail.com
 
 ---
 
