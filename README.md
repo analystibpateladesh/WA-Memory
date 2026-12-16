@@ -24,6 +24,10 @@ WAMemory focuses on message capture, metadata, notes, categories, reminders and 
 
 The website provides the product overview, desktop and mobile workflows, installation guidance and feature documentation.
 
+
+https://github.com/user-attachments/assets/ef77a791-16bb-4d71-a4d1-bb5c32a6366a
+
+
 ## Components
 
 ### Desktop browser extension
